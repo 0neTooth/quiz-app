@@ -1,0 +1,29 @@
+config:
+  target: "http://localhost"
+  phases:
+    - duration: 20
+      arrivalRate: 1
+      name: "Проверка"
+    - duration: 30
+      arrivalRate: 2
+      name: "Разогрев"
+    - duration: 40
+      arrivalRate: 5
+      name: "Основная нагрузка"
+
+scenarios:
+  - name: "Гость подключается и отправляет ответ"
+    flow:
+      - post:
+          url: "/quiz-app/guest_join.php"
+          form:
+            room_code: "109"
+
+      - think: 1
+
+      - post:
+          url: "/quiz-app/submit_answer.php?room=107"
+          headers:
+            X-KL-Ajax-Request: "Ajax_Request"
+          form:
+            "selected_options[]": "90"

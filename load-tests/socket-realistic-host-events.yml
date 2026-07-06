@@ -1,0 +1,76 @@
+config:
+  target: "http://localhost:3001"
+  phases:
+    - duration: 1
+      arrivalRate: 1
+      name: "Сценарий организатора"
+
+scenarios:
+  - name: "Организатор проводит квиз"
+    flow:
+      - post:
+          url: "/participantJoined"
+          json:
+            room: "TEST01"
+
+      - think: 2
+
+      - post:
+          url: "/quizStarted"
+          json:
+            room: "TEST01"
+
+      - think: 5
+
+      - post:
+          url: "/questionChanged"
+          json:
+            room: "TEST01"
+            questionOrder: 1
+            questionIndex: 0
+
+      - think: 10
+
+      - post:
+          url: "/questionClosed"
+          json:
+            room: "TEST01"
+
+      - think: 3
+
+      - post:
+          url: "/questionChanged"
+          json:
+            room: "TEST01"
+            questionOrder: 2
+            questionIndex: 1
+
+      - think: 10
+
+      - post:
+          url: "/questionClosed"
+          json:
+            room: "TEST01"
+
+      - think: 3
+
+      - post:
+          url: "/questionChanged"
+          json:
+            room: "TEST01"
+            questionOrder: 3
+            questionIndex: 2
+
+      - think: 10
+
+      - post:
+          url: "/questionClosed"
+          json:
+            room: "TEST01"
+
+      - think: 3
+
+      - post:
+          url: "/quizFinished"
+          json:
+            room: "TEST01"

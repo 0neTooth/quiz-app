@@ -1,0 +1,32 @@
+config:
+  target: "http://localhost:3001"
+  socketio:
+    transports: ["polling"]
+  phases:
+    - duration: 20
+      arrivalRate: 2
+      name: "Постепенное подключение участников"
+    - duration: 40
+      arrivalRate: 5
+      name: "Основная нагрузка участников"
+    - duration: 20
+      arrivalRate: 8
+      name: "Повышенная нагрузка участников"
+
+scenarios:
+  - name: "Участник подключается к комнате и ожидает ход игры"
+    engine: socketio
+    flow:
+      - emit:
+          - "joinRoom"
+          - "TEST01"
+
+      - think: 5
+
+      - think: 10
+
+      - think: 10
+
+      - think: 10
+
+      - think: 10

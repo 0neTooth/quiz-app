@@ -1,0 +1,21 @@
+config:
+  target: "http://localhost:3001"
+  phases:
+    - duration: 30
+      arrivalRate: 2
+      name: "Разогрев"
+    - duration: 60
+      arrivalRate: 5
+      name: "Основная нагрузка"
+    - duration: 30
+      arrivalRate: 10
+      name: "Повышенная нагрузка"
+
+scenarios:
+  - name: "Подключение участников к комнате"
+    engine: socketio
+    flow:
+      - emit:
+          - "joinRoom"
+          - "TEST01"
+      - think: 10
